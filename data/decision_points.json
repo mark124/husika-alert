@@ -1,0 +1,27 @@
+{
+  "note": "County-configured operational details (market days, water points, clinic days). These are NOT model output and NOT satellite data - they are local operational config that the county early-warning officer maintains for their own district. They power two nudges: the IMPLEMENTATION INTENTION (a specific where + when, which is the most replicated finding in behavioural science - vague intentions fail, specific ones stick) and the DECISION DEADLINE (the 'T' for Timely in the EAST framework).",
+  "configured_by": "county early-warning officer",
+  "demo_placeholder": true,
+  "points": {
+    "KE-TUR": {
+      "market": {
+        "place": "Lodwar livestock market", "place_sw": "soko la mifugo la Lodwar",
+        "when": "Thursday", "when_sw": "Alhamisi",
+        "deadline_why": "prices hold until Thursday's market, then fall as everyone sells at once",
+        "deadline_why_sw": "bei hubaki nzuri hadi soko la Alhamisi, kisha hushuka wote wanapouza kwa pamoja"
+      },
+      "water": {
+        "place": "the Kalokol permanent water point", "place_sw": "chanzo cha maji cha kudumu cha Kalokol",
+        "when": "today", "when_sw": "leo",
+        "deadline_why": "the seasonal pans nearest town dry out first",
+        "deadline_why_sw": "mabwawa ya msimu yaliyo karibu na mji hukauka kwanza"
+      },
+      "clinic": {
+        "place": "the Lodwar clinic", "place_sw": "kliniki ya Lodwar",
+        "when": "Wednesday", "when_sw": "Jumatano",
+        "deadline_why": "this week's screening list closes on Wednesday",
+        "deadline_why_sw": "orodha ya uchunguzi wa wiki hii hufungwa Jumatano"
+      }
+    }
+  }
+}

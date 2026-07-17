@@ -1,0 +1,28 @@
+{
+  "note": "PLEDGE LEDGER. In deployment every row in `log` is a real inbound 'YES' SMS reply from a household committing to act. The social-proof line in every alert is COUNTED from this ledger - it is never a hardcoded claim. This is deliberate: (a) it turns the reply into a COMMITMENT DEVICE (an active pledge, not a request for info), and (b) it makes the neighbour figure a real computed number we can defend.",
+  "seed_simulated": true,
+  "seed_note": "`seed` counts below are SIMULATED starting values for the demo. `log` holds live pledges captured during a session. Reported total = seed + log.",
+  "why_counts_not_percentages": "We report an absolute count ('340 families have pledged') rather than a rate. SMS response rates in low-connectivity ASAL areas are realistically low, so claiming '71% of farmers replied' would be implausible to anyone who has run a last-mile SMS service. A concrete, growing count is honest AND is stronger social proof (a dynamic norm).",
+  "reachable": {
+    "KE-TUR": {
+      "farmer": 1240,
+      "pastoralist": 2310,
+      "health_worker": 86
+    }
+  },
+  "ward": {
+    "KE-TUR": {
+      "farmer": "Lodwar",
+      "pastoralist": "Turkana Central",
+      "health_worker": "Lodwar"
+    }
+  },
+  "seed": {
+    "KE-TUR": {
+      "farmer": 340,
+      "pastoralist": 512,
+      "health_worker": 47
+    }
+  },
+  "log": []
+}

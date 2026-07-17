@@ -1,0 +1,109 @@
+{
+  "note": "The single 'do one thing' action per hazard + audience. Each carries the pieces the composer needs for four behavioural levers: EAST-Easy (one step), an IMPLEMENTATION INTENTION (`point` resolves to a where+when in decision_points.json), a DECISION DEADLINE (from the same point), and a COMMITMENT PLEDGE (`pledge_*`, counted in pledges.json). `one_thing` deliberately carries NO timing - the timing comes from the district's real decision point, so the action lands as 'sell two weak animals AT Lodwar market ON Thursday', not 'sell soon'. `pledge_verb_sw` carries Swahili noun-class concord for the social-proof line.",
+  "actions": {
+    "drought": {
+      "farmer": {
+        "one_thing": "sell your two weakest animals",
+        "one_thing_sw": "uza wanyama wako wawili dhaifu",
+        "point": "market",
+        "why": "waiting until the pasture is gone means selling weak animals for very little",
+        "pledge_keyword": "YES",
+        "pledge_keyword_sw": "NDIYO",
+        "pledge_text": "pledge you will de-stock this week",
+        "pledge_text_sw": "kuahidi kuuza mifugo dhaifu wiki hii",
+        "pledge_action": "de-stock early",
+        "pledge_action_sw": "kuuza mifugo dhaifu mapema",
+        "unit": "families",
+        "unit_sw": "familia",
+        "pledge_verb_sw": "zimeahidi"
+      },
+      "pastoralist": {
+        "one_thing": "start moving your herd",
+        "one_thing_sw": "anza kuhamisha mifugo yako",
+        "point": "water",
+        "why": "the closest seasonal water dries first; moving early avoids a long, costly trek later",
+        "pledge_keyword": "WATER",
+        "pledge_keyword_sw": "MAJI",
+        "pledge_text": "pledge you will move your herd this week",
+        "pledge_text_sw": "kuahidi kuhamisha mifugo yako wiki hii",
+        "pledge_action": "move their herds early",
+        "pledge_action_sw": "kuhamisha mifugo mapema",
+        "unit": "herding families",
+        "unit_sw": "familia za wafugaji",
+        "pledge_verb_sw": "zimeahidi"
+      },
+      "health_worker": {
+        "one_thing": "screen the under-fives for malnutrition",
+        "one_thing_sw": "pima watoto walio chini ya miaka mitano kuhusu utapiamlo",
+        "point": "clinic",
+        "why": "drought drives child malnutrition, and early screening saves lives",
+        "pledge_keyword": "KITS",
+        "pledge_keyword_sw": "VIFAA",
+        "pledge_text": "pledge to run screening this week and request tapes",
+        "pledge_text_sw": "kuahidi kufanya uchunguzi wiki hii na kuomba vifaa",
+        "pledge_action": "start screening",
+        "pledge_action_sw": "kuanza uchunguzi",
+        "unit": "health workers",
+        "unit_sw": "wahudumu wa afya",
+        "pledge_verb_sw": "wameahidi"
+      },
+      "officer": {
+        "one_thing": "convene the sub-county steering group and pre-position the de-stocking + water-trucking plan",
+        "why": "the SPI crosses the county drought-alert threshold while action is still cheap",
+        "reply": "Open the review console to approve ward-level alerts"
+      }
+    },
+    "flood": {
+      "farmer": {
+        "one_thing": "move your stored grain and inputs to higher ground",
+        "one_thing_sw": "hamisha nafaka yako iliyohifadhiwa na pembejeo kwenda mahali pa juu",
+        "point": "market",
+        "why": "flood water ruins stored harvest and delays the next planting",
+        "pledge_keyword": "YES",
+        "pledge_keyword_sw": "NDIYO",
+        "pledge_text": "pledge you will move your store this week",
+        "pledge_text_sw": "kuahidi kuhamisha ghala lako wiki hii",
+        "pledge_action": "move their stores",
+        "pledge_action_sw": "kuhamisha maghala yao",
+        "unit": "families",
+        "unit_sw": "familia",
+        "pledge_verb_sw": "zimeahidi"
+      },
+      "pastoralist": {
+        "one_thing": "move your animals off the riverine grazing",
+        "one_thing_sw": "hamisha mifugo yako kutoka malisho ya kando ya mto",
+        "point": "water",
+        "why": "flash floods on the river flats drown animals with almost no warning",
+        "pledge_keyword": "SAFE",
+        "pledge_keyword_sw": "SALAMA",
+        "pledge_text": "pledge you will move to higher ground today",
+        "pledge_text_sw": "kuahidi kuhamia mahali pa juu leo",
+        "pledge_action": "move to higher ground",
+        "pledge_action_sw": "kuhamia mahali pa juu",
+        "unit": "herding families",
+        "unit_sw": "familia za wafugaji",
+        "pledge_verb_sw": "zimeahidi"
+      },
+      "health_worker": {
+        "one_thing": "pre-position oral rehydration salts and share safe-water messages",
+        "one_thing_sw": "andaa dawa ya maji mwilini na sambaza ujumbe wa maji safi",
+        "point": "clinic",
+        "why": "floods spread cholera and other water-borne disease",
+        "pledge_keyword": "ORS",
+        "pledge_keyword_sw": "ORS",
+        "pledge_text": "pledge to pre-position ORS this week",
+        "pledge_text_sw": "kuahidi kuandaa ORS wiki hii",
+        "pledge_action": "pre-position supplies",
+        "pledge_action_sw": "kuandaa vifaa",
+        "unit": "health workers",
+        "unit_sw": "wahudumu wa afya",
+        "pledge_verb_sw": "wameahidi"
+      },
+      "officer": {
+        "one_thing": "activate the flood contingency plan and alert downstream wards",
+        "why": "the hazard signal crosses the flood-watch threshold",
+        "reply": "Open the review console to approve ward-level alerts"
+      }
+    }
+  }
+}

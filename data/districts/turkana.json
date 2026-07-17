@@ -1,0 +1,91 @@
+{
+  "district_id": "KE-TUR",
+  "name": "Turkana",
+  "country": "Kenya",
+  "admin_level": "county",
+  "population": 926976,
+  "livelihood_zones": [
+    "pastoral",
+    "agro-pastoral",
+    "fisherfolk"
+  ],
+  "communities": [
+    "turkana"
+  ],
+  "region_tags": [
+    "turkana"
+  ],
+  "centroid": {
+    "lat": 3.12,
+    "lon": 35.6
+  },
+  "languages": [
+    "en",
+    "sw",
+    "tuv"
+  ],
+  "language_names": {
+    "en": "English",
+    "sw": "Kiswahili",
+    "tuv": "Ng'aturkana (Turkana)"
+  },
+  "observed": {
+    "variable": "rainfall_mm",
+    "cadence": "dekadal",
+    "source": "CHIRPS v2.0 (real) via ClimateSERV / SERVIR - servirglobal.net",
+    "note": "Spatial-average CHIRPS over a 0.2deg box at (3.12,35.6); climatology = 1991-2020 mean per dekad.",
+    "dekads": [
+      "2021-09-D3",
+      "2021-10-D1",
+      "2021-10-D2",
+      "2021-10-D3",
+      "2021-11-D1",
+      "2021-11-D2",
+      "2021-11-D3",
+      "2021-12-D1",
+      "2021-12-D2",
+      "2021-12-D3"
+    ],
+    "rainfall_mm": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.4,
+      1.1,
+      4.6,
+      1.0,
+      2.0,
+      0.6
+    ],
+    "climatology_mm": [
+      0.0,
+      0.0,
+      0.0,
+      0.7,
+      6.6,
+      3.7,
+      7.2,
+      4.2,
+      3.5,
+      3.6
+    ]
+  },
+  "forecast": {
+    "season": "OND 2021 (short rains)",
+    "spi3": -0.87,
+    "source": "SPI computed from real CHIRPS (ClimateSERV / SERVIR)",
+    "spi6": -1.01,
+    "spi12": -0.54
+  },
+  "chirps": {
+    "retrieved": "2026-07-17",
+    "dataset": "CHIRPS v2.0",
+    "provider": "ClimateSERV (SERVIR)",
+    "spi3": -0.87,
+    "spi6": -1.01,
+    "spi12": -0.54,
+    "period_end": "2021-12-31",
+    "real_data": true
+  }
+}

@@ -1,0 +1,33 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.DS_Store
+*.mp4
+
+# --- kept local, deliberately not published ---
+# This repo is offered to ICPAC/Bunifu as an open contribution, not as a contest
+# entry, so the hackathon-internal material stays out of it.
+# NB: comments must be on their own line -- a trailing '#' becomes part of the pattern.
+
+# our own competitive read ("what will lose") -- internal
+STRATEGY.md
+
+# superseded by the README
+RUN.md
+
+# Devpost copy + judging-criteria map -- internal
+docs/SUBMISSION.md
+
+# video script for a video we are not recording
+docs/DEMO_SCRIPT.md
+
+# Devpost word-cap checker -- internal
+scripts/wordcount.py
+
+# generated snapshot; regenerate rather than track (it drifts)
+app/static/preview.html
+
+# outreach drafts -- local only, never published
+docs/OUTREACH_DRAFT.md

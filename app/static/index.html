@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Husika Alert — Early-warning action desk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#12211F; --ink-2:#1B302C; --ink-line:rgba(244,236,224,.14);
+    --paper:#ECE7DA; --card:#FBF8F1; --card-2:#F4EEE2;
+    --line:rgba(18,33,31,.14); --line-strong:rgba(18,33,31,.26);
+    --stone:#5B5647; --stone-2:#807a68; --sage:#6E7F63;
+    --rain:#1C6E8C; --rain-deep:#14586f; --rain-tint:#E4EEF1;
+    --watch:#B8922C; --alert:#C4622A; --emergency:#AE3535;
+    --ok:#3B7A50; --ok-tint:#E6F0E7;
+    --shadow:0 1px 2px rgba(18,33,31,.06), 0 8px 24px -12px rgba(18,33,31,.22);
+    --serif:"Zilla Slab",Georgia,serif;
+    --sans:"IBM Plex Sans",system-ui,-apple-system,sans-serif;
+    --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{font-family:var(--sans); color:var(--ink); background:var(--paper); -webkit-font-smoothing:antialiased; line-height:1.5}
+  a{color:var(--rain-deep)}
+  .mono{font-family:var(--mono)}
+  :focus-visible{outline:2px solid var(--rain); outline-offset:2px; border-radius:6px}
+
+  /* ---------- top bar ---------- */
+  .topbar{background:var(--ink); color:#F4ECE0; display:flex; align-items:center; gap:20px;
+    padding:14px 26px; position:sticky; top:0; z-index:20; border-bottom:1px solid var(--ink-line)}
+  .brand{display:flex; align-items:baseline; gap:10px}
+  .brand .mark{font-family:var(--serif); font-weight:700; font-size:22px; letter-spacing:.01em}
+  .brand .mark b{color:#EBA23C}
+  .brand .sub{font-size:12px; color:#A9B7AE; letter-spacing:.06em; text-transform:uppercase}
+  .topbar .spacer{flex:1}
+  .viewtoggle{display:inline-flex; border:1px solid var(--ink-line); border-radius:9px; overflow:hidden}
+  .viewtoggle button{font-family:var(--sans); font-size:13px; font-weight:500; padding:7px 14px; border:0; background:transparent; color:#A9B7AE; cursor:pointer}
+  .viewtoggle button.on{background:#EBA23C; color:#20150a; font-weight:600}
+  .place{display:flex; align-items:center; gap:12px; font-size:14px; color:#CBD6CD}
+  .place select{font-family:var(--sans); font-size:14px; color:#F4ECE0; background:var(--ink-2); border:1px solid var(--ink-line); border-radius:8px; padding:7px 10px}
+  .place .season{font-family:var(--mono); font-size:12.5px; color:#9FB0A5}
+  @media(max-width:720px){ .place select{max-width:150px} .brand .sub{display:none} }
+
+  /* ---------- severity band (the signal) ---------- */
+  .band{display:flex; align-items:center; gap:16px; padding:12px 26px; color:#fff; background:var(--alert)}
+  .band[data-sev="watch"]{background:var(--watch)} .band[data-sev="alert"]{background:var(--alert)} .band[data-sev="emergency"]{background:var(--emergency)}
+  .band .tier{font-family:var(--serif); font-weight:700; font-size:14px; letter-spacing:.14em; text-transform:uppercase; padding:3px 10px; border:1.5px solid rgba(255,255,255,.6); border-radius:6px; white-space:nowrap}
+  .band .hz{font-family:var(--serif); font-weight:600; font-size:18px}
+  .band .place2{font-size:13.5px; color:rgba(255,255,255,.9)}
+  .band .why{font-size:13px; color:rgba(255,255,255,.9); border-left:1px solid rgba(255,255,255,.35); padding-left:16px}
+  .band .spacer{flex:1}
+  .band .ready{font-size:13px; color:rgba(255,255,255,.95); font-weight:500}
+  @media(max-width:820px){ .band .why{display:none} }
+
+  /* ---------- layout ---------- */
+  .wrap{max-width:1280px; margin:0 auto; padding:26px; display:grid;
+    grid-template-columns:minmax(0,0.82fr) minmax(0,1.18fr); gap:26px; align-items:start}
+  @media(max-width:940px){ .wrap{grid-template-columns:1fr} }
+  body[data-mode="simple"] .detail-only{display:none !important}
+  body[data-mode="simple"] .wrap{grid-template-columns:1fr; max-width:760px}
+
+  .eyebrow{font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--stone-2); font-weight:600; margin:0 0 10px}
+
+  .panel{background:var(--card); border:1px solid var(--line); border-radius:14px; box-shadow:var(--shadow); overflow:hidden}
+  .panel + .panel{margin-top:18px}
+  .panel .pad{padding:18px 20px}
+  .readout{background:var(--ink); color:#CFE0D6; padding:16px 20px}
+  .readout .lbl{font-size:10.5px; letter-spacing:.16em; text-transform:uppercase; color:#7E9488; margin-bottom:8px}
+  .readout .txt{font-family:var(--mono); font-size:13px; line-height:1.65; color:#E7F0EA}
+  .readout .txt .k{color:#EBA23C}
+  .readout .prov{margin-top:10px; font-size:10.5px; font-family:var(--mono); color:#7E9488; display:flex; align-items:center; gap:7px; flex-wrap:wrap}
+  .readout .prov .real{background:#1f5e3a; color:#CFF3DC; border:1px solid #2f7d51; border-radius:20px; padding:2px 8px; letter-spacing:.06em}
+  .transform{display:flex; align-items:center; gap:10px; color:var(--stone); font-size:12.5px; padding:12px 20px; background:var(--card-2); border-bottom:1px solid var(--line)}
+  .transform .arrow{color:var(--rain); font-weight:600}
+  .rationale{list-style:none; margin:0; padding:0}
+  .rationale li{position:relative; padding:7px 0 7px 20px; font-size:13.5px; color:#33403c; border-bottom:1px dashed var(--line)}
+  .rationale li:last-child{border-bottom:0}
+  .rationale li::before{content:""; position:absolute; left:2px; top:13px; width:7px; height:7px; border-radius:50%; background:var(--sage)}
+  .memory{border:1px solid var(--line-strong); border-left:4px solid var(--emergency)}
+  .memory .name{font-family:var(--serif); font-weight:700; font-size:27px; line-height:1.1; margin:2px 0 2px}
+  .memory .mean{font-size:15px; font-style:italic; color:var(--stone); margin-bottom:12px}
+  .memory .impact{font-size:14px; color:#33403c; margin:0 0 12px}
+  .memory .meta{display:flex; align-items:center; gap:10px; flex-wrap:wrap; font-size:12px; color:var(--stone-2)}
+  .memory .sim{font-family:var(--mono); background:var(--card-2); border:1px solid var(--line); border-radius:20px; padding:2px 9px}
+  .brief{font-family:var(--mono); font-size:12.5px; line-height:1.6; color:#33403c; white-space:pre-wrap}
+
+  /* alerts column */
+  .col-head{display:flex; align-items:baseline; justify-content:space-between; margin-bottom:14px}
+  .col-head h2{font-family:var(--serif); font-weight:600; font-size:20px; margin:0}
+  .counter{font-family:var(--mono); font-size:13px; color:var(--stone)}
+  .counter b{color:var(--ok)}
+
+  .alert{background:var(--card); border:1px solid var(--line); border-radius:14px; box-shadow:var(--shadow);
+    margin-bottom:16px; overflow:hidden; transition:border-color .25s, box-shadow .25s;
+    opacity:0; transform:translateY(8px); animation:rise .5s forwards}
+  @keyframes rise{to{opacity:1; transform:none}}
+  .alert.approved{border-color:var(--ok); box-shadow:0 0 0 1px var(--ok) inset, var(--shadow)}
+  .alert.rejected{opacity:.55; filter:grayscale(.4)}
+  .ahead{display:flex; align-items:center; gap:10px; padding:13px 18px 11px}
+  .who{font-family:var(--serif); font-weight:600; font-size:16px; letter-spacing:.01em; text-transform:capitalize}
+  .badge{font-family:var(--mono); font-size:10.5px; letter-spacing:.08em; text-transform:uppercase; padding:3px 8px; border-radius:6px; border:1px solid var(--line-strong); color:var(--stone)}
+  .badge.sms{background:#eef2ee} .badge.whatsapp{background:var(--ok-tint); border-color:#bcd6c1; color:#2f6340}
+  .ahead .spacer{flex:1}
+  .via{font-size:12.5px; color:var(--stone)}
+  .via b{color:var(--ink); font-weight:600}
+  .lang{display:inline-flex; border:1px solid var(--line-strong); border-radius:8px; overflow:hidden}
+  .lang button{font-family:var(--mono); font-size:11px; padding:4px 9px; border:0; background:transparent; cursor:pointer; color:var(--stone)}
+  .lang button.on{background:var(--ink); color:#F4ECE0}
+
+  .phone{margin:2px 18px 4px; background:linear-gradient(180deg,#f0f4f0,#e9efe9); border:1px solid var(--line); border-radius:16px; padding:14px}
+  .bubble{background:#fff; border:1px solid var(--line); border-radius:4px 16px 16px 16px; padding:12px 14px; font-size:15px; line-height:1.55; color:#1c2b28; box-shadow:0 1px 1px rgba(0,0,0,.04)}
+  .bubble.wa{background:#DCF6D3; border-color:#c4e6ba}
+  .bubble textarea{width:100%; border:0; background:transparent; font:inherit; color:inherit; resize:vertical; min-height:120px; outline:none}
+  .reply{margin-top:8px; font-size:11.5px; color:var(--stone-2); font-family:var(--mono)}
+
+  .levers{display:flex; flex-wrap:wrap; gap:7px; padding:12px 18px 4px}
+  .chip{display:inline-flex; align-items:center; gap:6px; font-size:11.5px; padding:4px 10px; border-radius:20px; border:1px solid var(--line-strong); background:#fff; color:var(--stone); cursor:help; font-weight:500}
+  .chip .dot{width:6px;height:6px;border-radius:50%}
+  .chip.memory .dot{background:var(--emergency)} .chip.neighbours .dot{background:var(--sage)}
+  .chip.voice .dot{background:var(--rain)} .chip.step .dot{background:var(--watch)}
+  .chip.plan .dot{background:#7a5ea8} .chip.clock .dot{background:#b8492c} .chip.pledge .dot{background:#2f6340}
+  .chip.ai{border-color:#1C6E8C; background:var(--rain-tint)} .chip.ai .dot{background:var(--rain)}
+  .explain{margin:8px 18px 0; min-height:34px; font-size:12.5px; color:var(--stone); background:var(--card-2); border:1px solid var(--line); border-radius:9px; padding:8px 11px}
+  .explain a{font-size:12px} .explain .muted{color:var(--stone-2)}
+
+  .actions{display:flex; gap:9px; align-items:center; padding:14px 18px 16px}
+  .btn{font-family:var(--sans); font-size:13.5px; font-weight:600; padding:9px 15px; border-radius:9px; cursor:pointer; border:1px solid transparent; transition:transform .06s, background .18s}
+  .btn:active{transform:translateY(1px)}
+  .btn.primary{background:var(--rain); color:#fff} .btn.primary:hover{background:var(--rain-deep)}
+  .btn.ghost{background:transparent; border-color:var(--line-strong); color:var(--stone)} .btn.ghost:hover{background:var(--card-2)}
+  .actions .spacer{flex:1}
+  .state{display:flex; align-items:center; gap:7px; font-size:13px; font-weight:600; color:var(--ok)}
+  .state.rej{color:var(--emergency)}
+
+  .broadcast{position:sticky; bottom:0; margin-top:8px; background:var(--ink); color:#F4ECE0; border-radius:14px; padding:15px 20px; display:flex; align-items:center; gap:16px; box-shadow:var(--shadow)}
+  .broadcast .txt{font-size:13.5px; color:#CBD6CD} .broadcast .txt b{color:#fff}
+  .broadcast .note{font-size:11.5px; color:#8AA095; font-family:var(--mono)}
+  .broadcast .spacer{flex:1}
+  .btn.send{background:#EBA23C; color:#20150a; font-size:14px; padding:10px 20px}
+  .btn.send:hover{background:#f0ad4f}
+  .btn.send:disabled{background:#3a4a44; color:#7f8f88; cursor:not-allowed}
+
+  .toast{position:fixed; left:50%; bottom:26px; transform:translateX(-50%) translateY(20px); background:var(--ink); color:#F4ECE0; padding:12px 20px; border-radius:10px; font-size:13.5px; box-shadow:var(--shadow); opacity:0; pointer-events:none; transition:.3s; z-index:50; max-width:90vw}
+  .toast.show{opacity:1; transform:translateX(-50%)} .toast b{color:#EBA23C}
+  @media(prefers-reduced-motion:reduce){ .alert{animation:none; opacity:1; transform:none} .btn:active{transform:none} }
+</style>
+</head>
+<body data-mode="simple">
+  <header class="topbar">
+    <div class="brand"><span class="mark">Hu<b>·</b>sika</span><span class="sub">Early-warning action desk</span></div>
+    <div class="spacer"></div>
+    <div class="viewtoggle" role="group" aria-label="View mode">
+      <button data-vm="simple" class="on">Simple</button>
+      <button data-vm="detailed">Details</button>
+    </div>
+    <div class="place">
+      <select id="district" aria-label="District"><option value="KE-TUR">Turkana County, Kenya</option></select>
+      <span class="season mono" id="season">—</span>
+    </div>
+  </header>
+
+  <div class="band" id="band" data-sev="alert">
+    <span class="tier" id="tier">ALERT</span>
+    <span class="hz" id="hz">Drought</span>
+    <span class="place2" id="place2">Turkana</span>
+    <span class="why detail-only" id="why">—</span>
+    <span class="spacer"></span>
+    <span class="ready" id="ready">—</span>
+  </div>
+
+  <main class="wrap">
+    <!-- SITUATION (detailed only) -->
+    <section class="detail-only" aria-label="The situation">
+      <p class="eyebrow">The situation</p>
+      <div class="panel">
+        <div class="readout">
+          <div class="lbl">Raw signal — arrives like this</div>
+          <div class="txt" id="raw">—</div>
+          <div class="prov" id="prov">—</div>
+        </div>
+        <div class="transform"><span class="arrow">↳</span> Husika reads the signal as:</div>
+        <div class="pad"><ul class="rationale" id="rationale"></ul></div>
+      </div>
+      <div class="panel memory">
+        <div class="pad">
+          <p class="eyebrow" style="margin-bottom:6px">What this community remembers</p>
+          <div class="name" id="memName">—</div>
+          <div class="mean" id="memMean">—</div>
+          <p class="impact" id="memImpact">—</p>
+          <div class="meta"><span class="sim" id="memSim">—</span><span id="memSrc"></span></div>
+        </div>
+      </div>
+      <div class="panel"><div class="pad">
+        <p class="eyebrow" style="margin-bottom:8px">Your brief</p>
+        <div class="brief" id="brief">—</div>
+      </div></div>
+    </section>
+
+    <!-- ALERTS -->
+    <section aria-label="Alerts">
+      <div class="col-head">
+        <h2>Ready to send</h2>
+        <span class="counter" id="counter"><b>0</b> of 0 approved</span>
+      </div>
+      <div id="alerts"></div>
+      <div class="broadcast">
+        <div>
+          <div class="txt"><b id="apprCount">0</b> approved · reaching <b id="popReach">—</b></div>
+          <div class="note">SMS + WhatsApp gateway simulated for this demo</div>
+        </div>
+        <div class="spacer"></div>
+        <button class="btn send" id="sendBtn" disabled>Broadcast approved alerts</button>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+<script>
+const $ = s => document.querySelector(s);
+const api = (u,o) => fetch(u,o).then(r=>r.json());
+let STATE=null, MODE='simple';
+
+function toast(html){ const t=$('#toast'); t.innerHTML=html; t.classList.add('show'); clearTimeout(t._t); t._t=setTimeout(()=>t.classList.remove('show'),3200); }
+
+function chipsFor(a){
+  const lev=a.levers||{}, an=STATE.analog||{}; const out=[];
+  if(lev.memory_loss_aversion){
+    const nm = an.local_name ? `“${an.local_name}” (${an.year})` : (an.year_label||'a past disaster');
+    out.push({cls:'memory', label:'Memory', detail:`Cites ${nm} — the disaster this community named. Availability heuristic + loss aversion: a remembered catastrophe moves people more than a probability.`, src:an.source});
+  }
+  if(lev.social_proof) out.push({cls:'neighbours', label:'Neighbours', detail:`<b>${lev.social_proof}</b>. Social proof — people follow what their neighbours do. This number is <b>counted from the pledge ledger</b>, never a hardcoded claim: every YES reply raises it. <span class="muted">(Seed counts simulated for the demo; live pledges are real.)</span>`});
+  if(lev.messenger) out.push({cls:'voice', label:'Trusted voice', detail:`Sent as <b>${lev.messenger}</b>. In sub-Saharan Africa 76% trust faith leaders, vs 51% health systems and 44% government.`});
+  if(lev.easy_action) out.push({cls:'step', label:'One step', detail:`Asks for one doable thing — “${lev.easy_action}”. Behavioural “EAST” rule: make it <b>Easy</b>.`});
+  if(lev.implementation_intention) out.push({cls:'plan', label:'When & where', detail:`Names a specific place and time — <b>${lev.implementation_intention}</b>. An “implementation intention” is the most replicated finding in behavioural science: vague intentions fail, specific ones stick.`});
+  if(lev.deadline) out.push({cls:'clock', label:'Deadline', detail:`“${lev.deadline}” — a real decision window. This is the <b>T</b> (Timely) in EAST: a warning with no deadline gets postponed.`});
+  if(lev.ai_polish) out.push({cls:'ai', label:'Written by AI', detail:`Rewritten by <b>${lev.ai_polish}</b> from a fact sheet, then <b>checked before it got here</b>: no invented numbers, the reply keyword, the remembered disaster's name and the neighbour count all preserved, no hazard drift, still SMS-length. If a rewrite fails that check, the grounded template is sent instead.`});
+  if(lev.commitment_pledge) out.push({cls:'pledge', label:'Pledge', detail:`The reply is a <b>commitment</b>, not a request for info — reply <b>${lev.commitment_pledge}</b> to pledge. People who actively commit follow through far more often, and each pledge is counted, which is what makes the neighbour figure above real.`});
+  return out;
+}
+
+function alertCard(a){
+  const div=document.createElement('div');
+  div.className='alert'+(a.status==='approved'?' approved':a.status==='rejected'?' rejected':'');
+  div.dataset.id=a.id; const wa=a.channel==='whatsapp'; const chips=chipsFor(a);
+  div.innerHTML=`
+    <div class="ahead">
+      <span class="who">${a.audience.replace('_',' ')}</span>
+      <span class="badge ${a.channel}">${a.channel}</span>
+      <span class="via">via <b>${a.messenger}</b></span>
+      <span class="spacer"></span>
+      <span class="lang" role="group" aria-label="Language">
+        <button data-lang="sw" class="${a.language==='sw'?'on':''}">SW</button>
+        <button data-lang="en" class="${a.language==='en'?'on':''}">EN</button>
+      </span>
+    </div>
+    <div class="phone">
+      <div class="bubble ${wa?'wa':''}" data-body>${a.body}</div>
+      <div class="reply">▸ replies handled by the county SMS/WhatsApp line</div>
+    </div>
+    <div class="levers detail-only">${chips.map((c,i)=>`<span class="chip ${c.cls}" data-i="${i}" tabindex="0"><span class="dot"></span>${c.label}</span>`).join('')}</div>
+    <div class="explain detail-only" data-explain>Hover a tag to see why the message says what it says — every claim is grounded in real data.</div>
+    <div class="actions"></div>`;
+  const ex=div.querySelector('[data-explain]');
+  div.querySelectorAll('.chip').forEach(ch=>{ const c=chips[+ch.dataset.i];
+    const show=()=>{ ex.innerHTML=c.detail+(c.src?` <a href="${c.src}" target="_blank" rel="noopener">source ↗</a>`:''); };
+    ch.addEventListener('mouseenter',show); ch.addEventListener('focus',show); });
+  div.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',async()=>{
+    const na=await api(`/api/alert?district=${STATE.district.id}&audience=${a.audience}&lang=${b.dataset.lang}&channel=${a.channel}`);
+    Object.assign(a,na); rerender(); }));
+  renderActions(div,a);
+  return div;
+}
+
+function renderActions(div,a){
+  const box=div.querySelector('.actions');
+  if(a.status==='approved') box.innerHTML=`<span class="state">✓ Approved &amp; queued</span><span class="spacer"></span><button class="btn ghost" data-act="reset">Undo</button>`;
+  else if(a.status==='rejected') box.innerHTML=`<span class="state rej">✕ Rejected</span><span class="spacer"></span><button class="btn ghost" data-act="reset">Undo</button>`;
+  else box.innerHTML=`<button class="btn primary" data-act="approve">Approve &amp; queue</button><button class="btn ghost" data-act="edit">Edit</button><button class="btn ghost" data-act="reject">Reject</button>`;
+  box.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>doAction(div,a,b.dataset.act)));
+}
+
+async function doAction(div,a,act){
+  if(act==='edit') return startEdit(div,a);
+  const r=await api(`/api/alert/${encodeURIComponent(a.id)}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:act})});
+  a.status=r.status; rerender();
+  if(act==='approve') toast(`Approved the <b>${a.audience.replace('_',' ')}</b> alert`);
+}
+
+function startEdit(div,a){
+  const bubble=div.querySelector('[data-body]'); const cur=bubble.textContent;
+  bubble.innerHTML=`<textarea>${cur}</textarea>`; const ta=bubble.querySelector('textarea'); ta.focus();
+  const box=div.querySelector('.actions');
+  box.innerHTML=`<button class="btn primary" data-act="save">Save &amp; approve</button><button class="btn ghost" data-act="cancel">Cancel</button>`;
+  box.querySelector('[data-act="save"]').addEventListener('click',async()=>{
+    const body=ta.value.trim();
+    const r=await api(`/api/alert/${encodeURIComponent(a.id)}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'edit',body})});
+    a.body=body; a.status=r.status; rerender(); toast(`Saved your edit to the <b>${a.audience.replace('_',' ')}</b> alert`); });
+  box.querySelector('[data-act="cancel"]').addEventListener('click',rerender);
+}
+
+function rerender(){
+  const box=$('#alerts'); box.innerHTML='';
+  STATE.alerts.forEach(a=>box.appendChild(alertCard(a)));
+  const appr=STATE.alerts.filter(a=>a.status==='approved').length, total=STATE.alerts.length;
+  $('#counter').innerHTML=`<b>${appr}</b> of ${total} approved`;
+  $('#ready').textContent=`${total} alerts ready`;
+  $('#apprCount').textContent=appr;
+  $('#sendBtn').disabled = appr===0;
+  $('#sendBtn').textContent = appr? `Broadcast ${appr} approved alert${appr>1?'s':''}` : 'Broadcast approved alerts';
+}
+
+function renderSituation(){
+  const s=STATE, r=s.risk, f=s.raw_forecast, an=s.analog;
+  $('#season').textContent=f.season;
+  $('#tier').textContent=r.severity.toUpperCase();
+  $('#hz').textContent=r.hazard.charAt(0).toUpperCase()+r.hazard.slice(1);
+  $('#place2').textContent=s.district.name;
+  $('#band').dataset.sev=r.severity;
+  $('#why').textContent=r.rationale[0]||'';
+  $('#raw').innerHTML=`"${f.season} — SPI-6 <span class="k">${f.spi6}</span> · SPI-3 ${f.spi3} · SPI-12 ${f.spi12}. Rainfall <span class="k">${r.seasonal_deficit_pct}%</span> vs the 1991–2020 normal."`;
+  const ch=s.chirps||{};
+  $('#prov').innerHTML=`<span class="real">REAL DATA</span> ${s.observed_source||''} ${ch.retrieved?('· retrieved '+ch.retrieved):''}`;
+  $('#rationale').innerHTML=r.rationale.map(x=>`<li>${x}</li>`).join('');
+  if(an){
+    $('#memName').textContent=an.local_name||an.year_label;
+    $('#memMean').textContent=an.name_meaning?`“${an.name_meaning}”`:'';
+    $('#memImpact').textContent=an.impact_short?('When it came, '+an.impact_short+'.'):'';
+    $('#memSim').textContent=`match ${Math.round(an.similarity*100)}%`;
+    $('#memSrc').innerHTML=an.source?`<a href="${an.source}" target="_blank" rel="noopener">source ↗</a>`:'';
+  }
+  $('#brief').textContent=s.officer_brief;
+  $('#popReach').textContent=s.district.population?`${(s.district.population/1000).toFixed(0)}k residents, ${s.district.name}`:s.district.name;
+}
+
+async function load(){
+  const id=$('#district').value;
+  STATE=await api(`/api/situation?district=${id}`);
+  if(STATE.error){ toast(STATE.error); return; }
+  renderSituation(); rerender();
+}
+
+document.querySelectorAll('.viewtoggle button').forEach(b=>b.addEventListener('click',()=>{
+  MODE=b.dataset.vm; document.body.dataset.mode=MODE;
+  document.querySelectorAll('.viewtoggle button').forEach(x=>x.classList.toggle('on',x.dataset.vm===MODE));
+}));
+$('#district').addEventListener('change',load);
+$('#sendBtn').addEventListener('click',async()=>{
+  const r=await api('/api/broadcast',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({district:STATE.district.id})});
+  toast(`📡 ${r.message}`);
+});
+load();
+</script>
+</body>
+</html>

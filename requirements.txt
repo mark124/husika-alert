@@ -1,0 +1,9 @@
+# Husika Alert
+# The core pipeline (detector -> analog -> nudge composer -> demo) runs on the
+# Python standard library alone -- no install needed for the deterministic path.
+
+# Optional: natural-language rewrite + full translation of the SAME grounded content.
+anthropic>=0.40.0        # set ANTHROPIC_API_KEY to enable the LLM path
+
+# Optional: officer review UI (added in the review-UI step)
+flask>=3.0.0

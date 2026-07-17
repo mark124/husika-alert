@@ -1,0 +1,10 @@
+{
+  "note": "Registered trusted messengers per district. The alert is authored in the voice of, and attributed to, a local faith/community leader (messenger effect: 76% of sub-Saharan Africa trust religious institutions vs 51% health systems, 44% government). In a real deployment these are opt-in, verified local leaders.",
+  "messengers": {
+    "KE-TUR": [
+      {"id": "msg-tur-01", "name": "Pastor James Ekiru", "role": "Church leader", "faith": "Christian", "reaches": ["farmer", "pastoralist", "general"], "signoff": "Pastor James, with the county early-warning team"},
+      {"id": "msg-tur-02", "name": "Sheikh Adan Hassan", "role": "Mosque leader", "faith": "Muslim", "reaches": ["farmer", "pastoralist", "general"], "signoff": "Sheikh Adan, with the county early-warning team"},
+      {"id": "msg-tur-03", "name": "Nurse Grace Akai", "role": "Community health worker lead", "faith": "n/a", "reaches": ["health_worker", "general"], "signoff": "Nurse Grace, county health team"}
+    ]
+  }
+}
