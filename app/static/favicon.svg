@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Husika Alert">
+  <rect width="64" height="64" rx="14" fill="#12211F"/>
+  <path d="M32 11c1.3 0 15.5 18.2 15.5 29.8A15.5 15.5 0 0 1 16.5 40.8C16.5 29.2 30.7 11 32 11z" fill="#1C6E8C"/>
+  <circle cx="27" cy="35" r="5" fill="#EBA23C"/>
+</svg>
