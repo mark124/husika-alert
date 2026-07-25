@@ -5,6 +5,11 @@
       {"id": "msg-tur-01", "name": "Pastor James Ekiru", "role": "Church leader", "faith": "Christian", "reaches": ["farmer", "pastoralist", "general"], "signoff": "Pastor James, with the county early-warning team"},
       {"id": "msg-tur-02", "name": "Sheikh Adan Hassan", "role": "Mosque leader", "faith": "Muslim", "reaches": ["farmer", "pastoralist", "general"], "signoff": "Sheikh Adan, with the county early-warning team"},
       {"id": "msg-tur-03", "name": "Nurse Grace Akai", "role": "Community health worker lead", "faith": "n/a", "reaches": ["health_worker", "general"], "signoff": "Nurse Grace, county health team"}
+    ],
+    "KE-NYA": [
+      {"id": "msg-nya-01", "name": "Pastor Daniel Kamau", "role": "Church leader", "faith": "Christian", "reaches": ["farmer", "pastoralist", "general"], "signoff": "Pastor Daniel, read out on your local morning radio", "note": "Field input from Georges Njuguna (Kipipiri): the met department is not trusted but radio is, so the alert is voiced by a known local leader and carried on local radio, never as an official forecast."},
+      {"id": "msg-nya-02", "name": "Mama Wanjiru Njoroge", "role": "Women's group leader", "faith": "n/a", "reaches": ["farmer", "general"], "signoff": "Mama Wanjiru, shared on local radio and at the chief's baraza"},
+      {"id": "msg-nya-03", "name": "Nurse Peter Mwangi", "role": "Community health worker lead", "faith": "n/a", "reaches": ["health_worker", "general"], "signoff": "Nurse Peter, Ol Kalou health team"}
     ]
   }
 }

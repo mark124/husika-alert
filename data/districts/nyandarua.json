@@ -1,0 +1,124 @@
+{
+  "district_id": "KE-NYA",
+  "name": "Nyandarua",
+  "country": "Kenya",
+  "admin_level": "county",
+  "focus_area": "Kipipiri constituency (western Aberdare highlands / Kinangop)",
+  "population": 638289,
+  "population_note": "Nyandarua County, 2019 KNBS census (to verify).",
+  "livelihood_zones": [
+    "highland mixed farming",
+    "crop-livestock"
+  ],
+  "communities": [
+    "kikuyu"
+  ],
+  "region_tags": [
+    "nyandarua",
+    "kipipiri",
+    "kinangop",
+    "central-highlands"
+  ],
+  "centroid": {
+    "lat": -0.41,
+    "lon": 36.5,
+    "note": "Kipipiri farming floor near Miharati/Wanjohi (~2,300-2,500 m), western Aberdares. Gazetteer: Miharati ~0.40S 36.48E, Mt Kipipiri 0.4375S 36.5428E. Wards: Geta, Kipiriri, Githioro, Wanjohi."
+  },
+  "languages": [
+    "en",
+    "sw",
+    "ki"
+  ],
+  "language_names": {
+    "en": "English",
+    "sw": "Kiswahili",
+    "ki": "Gikuyu (Kikuyu)"
+  },
+  "local_knowledge": {
+    "source": "Georges Njuguna, farmer in Kipipiri (WhatsApp, 2026-07)",
+    "crops": [
+      "maize",
+      "potatoes",
+      "cabbage",
+      "carrots"
+    ],
+    "livestock": [
+      "cattle",
+      "sheep"
+    ],
+    "hazard_words": {
+      "drought": "kiangazi",
+      "floods": "mafuriko"
+    },
+    "trusted_channels": [
+      "radio",
+      "sms"
+    ],
+    "market": "Ol Kalou is the nearest market, but produce is mostly bought locally by buyers who come to the farm.",
+    "key_constraint": "The most useful action would be to store harvest and sell later, but on-farm storage is poor so they sell early.",
+    "protective_action": "Before dangerous rains, people move from the lowlands to the highlands - animals and family. Crops in the field cannot be moved.",
+    "crop_reality": "There is no known way to protect the crop in the field: 'No, if rain comes they are destroyed by it ... there is no strategy I know of for crops.' The standing crop is simply lost.",
+    "forecast_distrust": "'Our met departments aren't something you can rely on.' The official forecast is not trusted, which is exactly why a warning has to come through a channel people believe (radio, a known local voice), not from the met office.",
+    "named_disaster": "The bad year people still name is 'El Nino' (mvua za El Nino) - the destructive flood rains, most recently the 2024 floods that wiped out the Kinangop potato crop.",
+    "recent_memory": "The 2023-24 El Nino rains brought too much rain, destroyed crops and caused loss of life; corroborated by the 2024 Kenya floods that hit Kinangop and Nyandarua."
+  },
+  "observed": {
+    "variable": "rainfall_mm",
+    "cadence": "dekadal",
+    "source": "CHIRPS v2.0 (real) via ClimateSERV / SERVIR - servirglobal.net",
+    "note": "Spatial-average CHIRPS over a 0.2deg box at (-0.41,36.5); climatology = 1991-2020 mean per dekad.",
+    "dekads": [
+      "2024-01-D3",
+      "2024-02-D1",
+      "2024-02-D2",
+      "2024-02-D3",
+      "2024-03-D1",
+      "2024-03-D2",
+      "2024-03-D3",
+      "2024-04-D1",
+      "2024-04-D2",
+      "2024-04-D3"
+    ],
+    "rainfall_mm": [
+      5.1,
+      27.1,
+      0.6,
+      27.2,
+      22.2,
+      0.0,
+      56.5,
+      133.2,
+      122.0,
+      125.2
+    ],
+    "climatology_mm": [
+      17.7,
+      14.2,
+      22.2,
+      13.8,
+      34.9,
+      26.7,
+      49.9,
+      59.5,
+      55.5,
+      70.0
+    ]
+  },
+  "forecast": {
+    "spi3": 1.27,
+    "spi6": 1.59,
+    "spi12": 0.76,
+    "season": "MAM 2024 (long rains)",
+    "source": "SPI computed from real CHIRPS (ClimateSERV / SERVIR)"
+  },
+  "chirps": {
+    "retrieved": "2026-07-20",
+    "dataset": "CHIRPS v2.0",
+    "provider": "ClimateSERV (SERVIR)",
+    "spi3": 1.27,
+    "spi6": 1.59,
+    "spi12": 0.76,
+    "period_end": "2024-04-30",
+    "real_data": true
+  }
+}

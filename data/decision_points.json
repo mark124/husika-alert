@@ -22,6 +22,32 @@
         "deadline_why": "this week's screening list closes on Wednesday",
         "deadline_why_sw": "orodha ya uchunguzi wa wiki hii hufungwa Jumatano"
       }
+    },
+    "KE-NYA": {
+      "highground": {
+        "place": "the high ground above the river", "place_sw": "mahali pa juu, mbali na mto",
+        "when": "today", "when_sw": "leo",
+        "deadline_why": "once the rivers rise the low crossings flood and moving becomes dangerous",
+        "deadline_why_sw": "mito ikijaa, vivuko vya chini hufurika na kuhama huwa hatari"
+      },
+      "water": {
+        "place": "the high grazing above the valley", "place_sw": "malisho ya juu zaidi ya bonde",
+        "when": "today", "when_sw": "leo",
+        "deadline_why": "flash floods on the valley streams rise fast with almost no warning",
+        "deadline_why_sw": "mafuriko ya ghafla kwenye mito ya bonde hupanda haraka bila onyo"
+      },
+      "clinic": {
+        "place": "the Ol Kalou health centre", "place_sw": "kituo cha afya cha Ol Kalou",
+        "when": "this week", "when_sw": "wiki hii",
+        "deadline_why": "cholera and typhoid spread once the floodwater sits",
+        "deadline_why_sw": "kipindupindu na homa ya matumbo huenea maji ya mafuriko yakisimama"
+      },
+      "market": {
+        "place": "Ol Kalou market", "place_sw": "soko la Ol Kalou",
+        "when": "market day", "when_sw": "siku ya soko",
+        "deadline_why": "local buyers come to the farm, so most produce is sold early and cheap for lack of storage",
+        "deadline_why_sw": "wanunuzi wa hapa huja shambani, hivyo mazao mengi huuzwa mapema kwa bei ya chini kwa kukosa hifadhi"
+      }
     }
   }
 }
