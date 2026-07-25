@@ -1,0 +1,17 @@
+# Husika Alert -- Caddy site block for husika.rowset.co
+#
+# The RowSet droplet serves every subdomain through Caddy (not nginx), and Caddy
+# provisions + renews the TLS cert automatically via its own ACME, so there is no
+# certbot step. Append this block to /etc/caddy/Caddyfile, validate, then reload:
+#
+#   sudo cp /etc/caddy/Caddyfile /etc/caddy/Caddyfile.bak-husika
+#   cat deploy/husika.caddy | sudo tee -a /etc/caddy/Caddyfile >/dev/null
+#   sudo caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile
+#   sudo systemctl reload caddy
+#
+# The cert is issued on the first HTTPS request; give it a few seconds.
+
+husika.rowset.co {
+	encode gzip
+	reverse_proxy 127.0.0.1:8020
+}
